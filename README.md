@@ -28,25 +28,7 @@ A shared call searches for one sketch for one subset of desires. In the ordinary
 
 ## Reasoning cycle
 
-```mermaid
-flowchart TD
-    A["Observe document states"] --> B["Retire finished or irrelevant intentions"]
-    B --> C{"Commitments left?"}
-    C -- No --> D["Filter and plan"]
-    D -- No plan --> X["Report outcome"]
-    D -- Found --> E["Select by priority and ID"]
-    C -- Yes --> E
-    E --> F["Bind or revalidate remaining steps"]
-    F -- Valid --> G["Try one action"]
-    F -- Stale --> H["Refresh and bind again"]
-    H -- Valid --> G
-    H -- Invalid --> I["Retire this intention"]
-    G -- Failed --> J["Remember failure and retry binding"]
-    G -- Success --> K["Advance this document"]
-    I --> A
-    J --> A
-    K --> A
-```
+![The planner revisits document states after each action and refreshes stale plans before reuse.](docs/architecture.svg)
 
 - **Beliefs.** Every snapshot is an immutable set of subject/property pairs. A successful operation consumes one stage and produces the next. Requests are independent context facts.
 - **Desires.** Each desire has a stable ID, a subject, a priority and two conjunctions of facts for applicability and success. A forward closure that ignores deletes can rule out unreachable goals. Passing this filter still requires an actual plan.

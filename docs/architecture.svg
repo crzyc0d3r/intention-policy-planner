@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="784" viewBox="0 0 960 784" role="img" aria-labelledby="title description">
+  <title id="title">The planner revisits document states after each action and refreshes stale plans before reuse.</title>
+  <desc id="description">Observe document states, retire obsolete intentions and plan if no commitments remain. Choose an intention by priority and identifier, then check the bindings. Refresh a stale plan once before retiring it. A successful step advances the document. A failure records the binding for the next attempt.</desc>
+  <defs>
+    <style>
+      svg { --bg:#f8fafc; --frame:#cbd8e6; --fg:#152d48; --sub:#3b536b; --line:#59708b; --card:#fff; --end:#152d48; --on:#fff }
+      .green {color:#00786d} .blue {color:#2a5bc0} .amber {color:#b64d18} .violet {color:#6b51b8}
+      .neutral {color:var(--line)} .ink {color:var(--end)}
+      .page {fill:var(--bg)} .outline {stroke:var(--frame);stroke-width:2}
+      .line,.glyph {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+      .return {stroke-dasharray:7 7}
+      .box {fill:var(--card);stroke:currentColor;stroke-opacity:.48;stroke-width:1.8}
+      .well {fill:currentColor;fill-opacity:.1}
+      text {font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-weight:650;fill:var(--fg)}
+      .main,.title,.mini {letter-spacing:-.3px} .body {font-weight:400;fill:var(--sub)}
+      .tag,.mini {fill:currentColor} .ink .box {fill:var(--end);stroke:none}
+      .ink text {fill:var(--on)} .ink .well {fill:var(--on);fill-opacity:.13} .ink use {color:var(--on)}
+      @media (prefers-color-scheme:dark) {
+        svg {--bg:#101b2a; --frame:#334960; --fg:#f1f5fc; --sub:#c0cfe2; --line:#abbfd7; --card:#1a2b41; --end:#dceaff; --on:#10213a}
+        .green {color:#5ddccb} .blue {color:#94bbff} .amber {color:#ffaf7c} .violet {color:#c2affe}
+      }
+    </style>
+    <g id="eye" class="glyph"><path d="M2 24Q24-8 46 24 24 56 2 24Z"/><circle cx="24" cy="24" r="8"/></g>
+    <g id="list" class="glyph"><path d="m4 10 4 4 7-8m5 4h24M4 24l4 4 7-8m5 4h24M4 38l4 4 7-8m5 4h24"/></g>
+    <g id="tree" class="glyph"><path d="M24 14v10H7v9m17-9h17v9m-17-9v9"/><rect x="17" y="3" width="14" height="11" rx="3"/><rect x="2" y="33" width="10" height="10" rx="3"/><rect x="19" y="33" width="10" height="10" rx="3"/><rect x="36" y="33" width="10" height="10" rx="3"/></g>
+    <g id="rank" class="glyph"><path d="M6 9h36M6 24h26M6 39h15" stroke-width="6"/></g>
+    <g id="shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="play" class="glyph"><circle cx="24" cy="24" r="20"/><path d="M19 14v20l15-10z"/></g>
+    <g id="check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="note" class="glyph"><path d="M8 6h32v26H22L8 43ZM15 15h18M15 23h12"/></g>
+  </defs>
+  <rect class="page outline" x="1" y="1" width="958" height="782" rx="24"/>
+  <g class="green"><path d="M480 115V124q0 10 -10 10H278q-10 0 -10 10V149" class="line"/><path d="M262 145h12l-6 10Z" fill="currentColor"/></g>
+  <g class="blue"><path d="M480 115V124q0 10 10 10H682q10 0 10 10V149" class="line"/><path d="M686 145h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M268 271V280q0 10 10 10H470q10 0 10 10V305" class="line"/><path d="M474 301h12l-6 10Z" fill="currentColor"/></g>
+  <g class="blue"><path d="M692 271V280q0 10 -10 10H490q-10 0 -10 10V305" class="line"/><path d="M474 301h12l-6 10Z" fill="currentColor"/></g>
+  <g class="neutral"><path d="M480 383V417" class="line"/><path d="M474 413h12l-6 10Z" fill="currentColor"/></g>
+  <g class="neutral"><path d="M480 515V549" class="line"/><path d="M474 545h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M480 627V636q0 10 -10 10H278q-10 0 -10 10V661" class="line"/><path d="M262 657h12l-6 10Z" fill="currentColor"/></g>
+  <g class="amber"><path d="M480 627V636q0 10 10 10H682q10 0 10 10V661" class="line"/><path d="M686 657h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M70 714H48q-15 0 -15 -15V85q0 -15 15 -15H152" class="line return"/><path d="M148 64v12l11 -6Z" fill="currentColor"/><g transform="translate(33 392) rotate(-90)"><rect class="page" x="-71.4" y="-14" width="142.8" height="28" rx="10"/><text x="0" y="6" class="tag" font-size="17" >Observe again</text></g></g>
+  <g class="blue"><path d="M890 714H912q15 0 15 -15V485q0 -15 -15 -15H875" class="line return"/><path d="M879 464v12l-11 -6Z" fill="currentColor"/><g transform="translate(927 592) rotate(90)"><rect class="page" x="-37.8" y="-14" width="75.6" height="28" rx="10"/><text x="0" y="6" class="tag" font-size="17" >Rebind</text></g></g>
+  <g class="ink"><rect class="box" x="162" y="26" width="636" height="88" rx="34"/><circle class="well" cx="208" cy="70" r="27"/><use xlink:href="#eye" transform="translate(191 53) scale(0.71)"/><text x="511" y="66" class="main" font-size="25" >Observe document states</text><text x="511" y="92" class="body" font-size="19" >Retire completed or irrelevant intentions.</text></g>
+  <g class="green"><rect class="box" x="72" y="158" width="392" height="112" rx="16"/><circle class="well" cx="118" cy="214" r="27"/><use xlink:href="#list" transform="translate(101 197) scale(0.71)"/><text x="299" y="210" class="title" font-size="23" >Existing commitments</text><text x="299" y="236" class="body" font-size="19" >Reuse remaining intentions.</text></g>
+  <g class="blue"><rect class="box" x="496" y="158" width="392" height="112" rx="16"/><circle class="well" cx="542" cy="214" r="27"/><use xlink:href="#tree" transform="translate(525 197) scale(0.71)"/><text x="723" y="198" class="title" font-size="23" >No commitments</text><text x="723" y="224" class="body" font-size="19" >Filter and plan. Report the result</text><text x="723" y="248" class="body" font-size="19" >if no plan can be formed.</text></g>
+  <g class="violet"><rect class="box" x="128" y="314" width="704" height="68" rx="16"/><circle class="well" cx="174" cy="348" r="27"/><use xlink:href="#rank" transform="translate(157 331) scale(0.71)"/><text x="511" y="356" class="title" font-size="23" >Choose by priority and identifier</text></g>
+  <g class="blue"><rect class="box" x="95" y="426" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="470" r="27"/><use xlink:href="#shield" transform="translate(124 453) scale(0.71)"/><text x="511" y="466" class="title" font-size="23" >Bind and revalidate remaining steps</text><text x="511" y="492" class="body" font-size="19" >Refresh once. If still stale, retire the intention and observe again.</text></g>
+  <g class="green"><rect class="box" x="128" y="558" width="704" height="68" rx="16"/><circle class="well" cx="174" cy="592" r="27"/><use xlink:href="#play" transform="translate(157 575) scale(0.71)"/><text x="511" y="600" class="title" font-size="23" >Attempt one valid action</text></g>
+  <g class="green"><rect class="box" x="72" y="670" width="392" height="88" rx="16"/><circle class="well" cx="118" cy="714" r="27"/><use xlink:href="#check" transform="translate(101 697) scale(0.71)"/><text x="299" y="710" class="title" font-size="23" >Success</text><text x="299" y="736" class="body" font-size="19" >Advance the document state.</text></g>
+  <g class="amber"><rect class="box" x="496" y="670" width="392" height="88" rx="16"/><circle class="well" cx="542" cy="714" r="27"/><use xlink:href="#note" transform="translate(525 697) scale(0.71)"/><text x="723" y="710" class="title" font-size="23" >Failure</text><text x="723" y="736" class="body" font-size="19" >Remember the failed binding.</text></g>
+</svg>
