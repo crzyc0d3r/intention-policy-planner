@@ -1,7 +1,8 @@
 """Delete relaxation, bounded shared synthesis and a per-desire BFS baseline."""
+import heapq
 from collections import deque
 from dataclasses import dataclass
-from itertools import combinations, product
+from itertools import product
 
 from .domain import Desire, Operation, State, facts
 from .program import Attempt, Program, Result, compile_sketch, linearize
@@ -32,11 +33,39 @@ def reachable(desire: Desire, state: State, operations: tuple[Operation, ...]) -
 
 
 def subsets(desires):
+    """Yield groups by decreasing size, then descending total priority, then IDs.
+
+    Groups are produced lazily by a best-first walk instead of materializing and
+    sorting every combination, so the first admissible group is found without
+    enumerating all C(n, 6) candidates. The order matches a full stable sort of
+    ``itertools.combinations`` over the ID-sorted desires.
+    """
     ordered = sorted(desires, key=lambda d: d.id)
+    # Rank positions by descending priority, then by position in ID order.
+    rank = sorted(range(len(ordered)), key=lambda i: (-ordered[i].priority, i))
+
+    def key(positions):
+        indices = tuple(sorted(rank[p] for p in positions))
+        return (-sum(ordered[i].priority for i in indices),
+                tuple(ordered[i].id for i in indices), indices)
+
     for size in range(min(len(ordered), 6), 0, -1):
-        yield from sorted(combinations(ordered, size),
-                          key=lambda group: (-sum(d.priority for d in group),
-                                             tuple(d.id for d in group)))
+        start = tuple(range(size))
+        heap = [(key(start), start)]
+        seen = {start}
+        while heap:
+            (_, _, indices), positions = heapq.heappop(heap)
+            yield tuple(ordered[i] for i in indices)
+            # Moving one member to the next lower-ranked position never
+            # decreases the sort key, so the heap emits groups in key order.
+            for j, p in enumerate(positions):
+                nxt = p + 1
+                if nxt >= len(ordered) or (j + 1 < size and positions[j + 1] == nxt):
+                    continue
+                child = positions[:j] + (nxt,) + positions[j + 1:]
+                if child not in seen:
+                    seen.add(child)
+                    heapq.heappush(heap, (key(child), child))
 
 
 @dataclass(frozen=True)

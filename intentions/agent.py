@@ -169,4 +169,4 @@ class Agent:
             self.status = "tick_limit"
         return {"mode": "shared" if self.shared else "bfs", "status": self.status,
                 "ticks": self.clock, "metrics": asdict(self.metrics),
-                "trace": list(self.trace)}
+                "trace": [dict(event) for event in self.trace]}
